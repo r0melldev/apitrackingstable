@@ -1,0 +1,11 @@
+{
+    "APPLICATION_NAME": "api-tracking",
+    "ASPNETCORE_ENVIRONMENT": "Development",
+    "REDIS_SERVER": "7.244.168.38:30645,password=Diciembre$2021.Experteam",
+    "REDIS_DB": "0",
+    "DB_CONNECTION_STRING": "Server=156.137.64.250,1525;Database=api-tracking-prod-2;User Id=usercra;Password=Cra.2023;TrustServerCertificate=True;Integrated Security=False;",
+    "AUTH_MASTER_APP_KEY": "110d20c230084eb1a9099a5ce13b250c",
+    "API_REPORTS_URL": "http://api-reports.exp-cra-dmz-prod-2.svc.cluster.local:8080/api",
+    "API_COMPANIES_URL": "http://api-companies.exp-cra-dmz-prod-2.svc.cluster.local:8080/api",
+    "TAG": "latest"
+}

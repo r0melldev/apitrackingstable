@@ -1,0 +1,214 @@
+{
+    "metadata": {
+        "name": "API Tracking - Template"
+    },
+    "apiVersion": "v1",
+    "kind": "Template",
+    "objects": [
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "v1",
+            "kind": "ImageStream"
+        },
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "v1",
+            "kind": "Service",
+            "spec": {
+                "ports": [
+                    {
+                        "name": "8080-tcp",
+                        "port": 8080,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    },
+                    {
+                        "name": "8443-tcp",
+                        "port": 8443,
+                        "protocol": "TCP",
+                        "targetPort": 8443
+                    }
+                ],
+                "selector": {
+                    "deploymentConfig": "${APPLICATION_NAME}"
+                }
+            }
+        },
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "route.openshift.io/v1",
+            "kind": "Route",
+            "spec": {
+                "port": {
+                    "targetPort": "8080-tcp"
+                },
+                "tls:": {
+                    "insecureEdgeTerminationPolicy": "Redirect",
+                    "termination": "edge"
+                },
+                "to": {
+                    "kind": "Service",
+                    "name": "${APPLICATION_NAME}",
+                    "weight": 100
+                }
+            }
+        },
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "v1",
+            "kind": "DeploymentConfig",
+            "spec": {
+                "template": {
+                    "metadata": {
+                        "name": "${APPLICATION_NAME}",
+                        "labels": {
+                            "deploymentConfig": "${APPLICATION_NAME}",
+                            "application": "${APPLICATION_NAME}"
+                        }
+                    },
+                    "spec": {
+                        "terminationGracePeriodSeconds": 75,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "ASPNETCORE_ENVIRONMENT",
+                                        "value": "${ASPNETCORE_ENVIRONMENT}"
+                                    },
+                                    {
+                                        "name": "REDIS_SERVER",
+                                        "value": "${REDIS_SERVER}"
+                                    },
+                                    {
+                                        "name": "REDIS_DB",
+                                        "value": "${REDIS_DB}"
+                                    },
+                                    {
+                                        "name": "DB_CONNECTION_STRING",
+                                        "value": "${DB_CONNECTION_STRING}"
+                                    },
+                                    {
+                                        "name": "AUTH_MASTER_APP_KEY",
+                                        "value": "${AUTH_MASTER_APP_KEY}"
+                                    },
+                                    {
+                                        "name": "API_REPORTS_URL",
+                                        "value": "${API_REPORTS_URL}"
+                                    },
+                                    {
+                                        "name": "API_COMPANIES_URL",
+                                        "value": "${API_COMPANIES_URL}"
+                                    }
+                                ],
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "${APPLICATION_NAME}",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "protocol": "TCP"
+                                    },
+                                    {
+                                        "containerPort": 8443,
+                                        "protocol": "TCP"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "replicas": 3,
+                "selector": {
+                    "deploymentConfig": "${APPLICATION_NAME}"
+                },
+                "strategy": {
+                    "type": "Rolling",
+                    "rollingParams": {
+                        "intervalSeconds": 10,
+                        "updatePeriodSeconds": 5,
+                        "maxSurge": "50%",
+                        "maxUnavailable": "50%",
+                        "timeoutSeconds": 600
+                    }
+                },
+                "triggers": [
+                    {
+                        "imageChangeParams": {
+                            "automatic": false,
+                            "from": {
+                                "kind": "ImageStreamTag",
+                                "name": "${APPLICATION_NAME}:${TAG}"
+                            },
+                            "containerNames": [
+                                "${APPLICATION_NAME}"
+                            ]
+                        },
+                        "type": "ImageChange"
+                    }
+                ]
+            }
+        }
+    ],
+    "parameters": [
+        {
+            "displayName": "API Tracking",
+            "name": "APPLICATION_NAME",
+            "description": "API Tracking",
+            "required": true
+        },
+        {
+            "displayName": "Punto Net APP_ENV",
+            "name": "ASPNETCORE_ENVIRONMENT"
+        },
+        {
+            "displayName": "REDIS_SERVER",
+            "name": "REDIS_SERVER"
+        },
+        {
+            "displayName": "REDIS_DB",
+            "name": "REDIS_DB"
+        },
+        {
+            "displayName": "DB_CONNECTION_STRING",
+            "name": "DB_CONNECTION_STRING"
+        },
+        {
+            "displayName": "AUTH_MASTER_APP_KEY",
+            "name": "AUTH_MASTER_APP_KEY"
+        },
+        {
+            "displayName": "API_REPORTS_URL",
+            "name": "API_REPORTS_URL"
+        },
+        {
+            "displayName": "API_COMPANIES_URL",
+            "name": "API_COMPANIES_URL"
+        },
+        {
+            "displayName": "Tag",
+            "name": "TAG",
+            "description": "The tag of the image",
+            "required": true
+        }
+    ],
+    "labels": {}
+}

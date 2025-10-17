@@ -1,0 +1,60 @@
+{
+    "metadata": {
+        "name": "PCT - API"
+    },
+    "apiVersion": "v1",
+    "kind": "Template",
+    "objects": [
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "v1",
+            "kind": "BuildConfig",
+            "spec": {
+                "output": {
+                    "to": {
+                        "kind": "ImageStreamTag",
+                        "name": "${APPLICATION_NAME}:${TAG}"
+                    }
+                },
+                "source": {
+                    "type": "Binary",
+                    "contextDir": "${CONTEXT_DIR}"
+                },
+                "strategy": {
+                    "type":"Docker",
+                    "dockerStrategy": {
+                        "from": {
+                            "kind":"ImageStreamTag",
+                            "name":"dotnet/aspnet:8.0"
+                        },
+                        "env" : [],
+                        "dockerfilePath": "./Dockerfile"
+                    }
+                },
+                "triggers": [
+
+                ]
+            }
+        }
+    ],
+    "parameters": [
+        {
+            "displayName": "API Tracking",
+            "name": "APPLICATION_NAME",
+            "description": "API Tracking",
+            "required": true
+        },
+        {
+            "displayName": "Tag",
+            "name": "TAG",
+            "description": "The tag of the image",
+            "required": true
+        }
+    ],
+    "labels": {}
+}

@@ -1,0 +1,51 @@
+{
+    "metadata": {
+        "name": "API Tracking - Template"
+    },
+    "apiVersion": "v1",
+    "kind": "Template",
+    "objects": [
+    ],
+    "parameters": [
+        {
+            "displayName": "API Tracking",
+            "name": "APPLICATION_NAME",
+            "description": "API Tracking",
+            "required": true
+        },
+        {
+            "displayName": "Punto Net APP_ENV",
+            "name": "ASPNETCORE_ENVIRONMENT"
+        },
+        {
+            "displayName": "REDIS_SERVER",
+            "name": "REDIS_SERVER"
+        },
+        {
+            "displayName": "REDIS_DB",
+            "name": "REDIS_DB"
+        },
+        {
+            "displayName": "DB_CONNECTION_STRING",
+            "name": "DB_CONNECTION_STRING"
+        },
+        {
+            "displayName": "AUTH_MASTER_APP_KEY",
+            "name": "AUTH_MASTER_APP_KEY"
+        },
+        {
+            "displayName": "API_REPORTS_URL",
+            "name": "API_REPORTS_URL"
+        },
+        {
+            "displayName": "API_COMPANIES_URL",
+            "name": "API_COMPANIES_URL"
+        },
+        {
+            "displayName": "Tag",
+            "name": "TAG",
+            "description": "The tag of the image",
+            "required": true
+        }
+    ]
+}

@@ -1,0 +1,55 @@
+@Library('multicontainer') _
+nodeContainer([image(alias: 'build', imageName: 'microsoft-docker.artifactory.dhl.com/dotnet/sdk:8.0')], 'prod-prg', 'jenkins-slave-prg'){
+    def TagVersion = "${env.BRANCH_NAME}"
+    def application = 'api-tracking'
+    def gitUrl = "https://git.dhl.com/EXPAM-CRA10/express-api-tracking.git"
+    def credential = 'git-dicazare'
+    def credential_docker = 'docker-dicazare'
+    def dockerArtifactoryAddress = 'rtl-docker-release.artifactory.dhl.com'
+    def imageNameOut = "${application}"
+    def version = "${env.BRANCH_NAME}"
+
+    stage('Checkout') {
+            checkout([$class: 'GitSCM',
+                      branches: [[name: "${TagVersion}"]],
+                      doGenerateSubmoduleConfigurations: false,
+                      extensions: [],
+                      gitTool: 'Default',
+                      submoduleCfg: [],
+                      userRemoteConfigs: [[credentialsId: credential, url: gitUrl]]
+                    ])
+
+                sh "echo 'Release tag version ${TagVersion}'"
+            sh "pwd"
+    }
+
+    stage('Build and Publish ASPNET'){
+        container('build'){
+            sh 'dotnet restore "ExpressApiTracking/ExpressApiTracking.csproj"'
+            sh 'dotnet restore "CliApiTracking/CliApiTracking.csproj"'
+            sh 'dotnet build "ExpressApiTracking/ExpressApiTracking.csproj" -c Release -o app/build'
+            sh 'dotnet build "CliApiTracking/CliApiTracking.csproj" -c Release -o app/build'
+            sh 'dotnet publish "ExpressApiTracking/ExpressApiTracking.csproj" -c Release -o app/publish'
+            sh 'dotnet publish "CliApiTracking/CliApiTracking.csproj" -c Release -o app/publish/cli'
+        }
+    }
+
+
+    stage('Docker build'){
+        sh "docker build -t ${dockerArtifactoryAddress}/${application}/${imageNameOut}:${version} -f deploy/jenkins/Dockerfile ."
+    }
+
+
+    stage('Docker push') {
+
+        withCredentials([[$class: 'UsernamePasswordMultiBinding',
+                        credentialsId: credential_docker,
+                        usernameVariable: 'SRV_USER',
+                        passwordVariable: 'SRV_PW']]){
+            sh "docker login ${dockerArtifactoryAddress} -u '${SRV_USER}' -p '${SRV_PW}'"
+        }
+
+        sh "docker push ${dockerArtifactoryAddress}/${application}/${imageNameOut}:${version}"
+    }
+
+}

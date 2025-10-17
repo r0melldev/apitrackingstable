@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:even="EventService.SOAP.EventRead" xmlns:v1="http://www.dhl.com/Express/CM/EventRqstMsg/v1">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <even:eventRead>
+            <v1:EvtRqstMsg>
+                <Hdr>
+                    <Sndr AppCd="GDDS" AppVer="1.0.0" AppNm="GDDS"/>
+                </Hdr>
+                <Bd>
+                    <ShpId>{{ShpId}}</ShpId>
+                    <GenReq>
+                        <GenrcRqCritr TyCd="EVENT_TYPE" Val="CHECKPOINT"/>
+                        <GenrcRqCritr TyCd="RESULT_TYPE" Val="ALL"/>
+                        <GenrcRqCritr TyCd="CONT_FILTER" Val="ALL_EVENTS"/>
+                    </GenReq>
+                </Bd>
+            </v1:EvtRqstMsg>
+        </even:eventRead>
+    </soapenv:Body>
+</soapenv:Envelope>

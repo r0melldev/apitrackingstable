@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# 
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExpressApiTracking", "ExpressApiTracking\ExpressApiTracking.csproj", "{D7345AF7-49CA-4118-B7C1-B4362A5D3EBF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CliApiTracking", "CliApiTracking\CliApiTracking.csproj", "{8C86998C-3697-45EE-A7BB-08023D94A010}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D7345AF7-49CA-4118-B7C1-B4362A5D3EBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7345AF7-49CA-4118-B7C1-B4362A5D3EBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7345AF7-49CA-4118-B7C1-B4362A5D3EBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7345AF7-49CA-4118-B7C1-B4362A5D3EBF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C86998C-3697-45EE-A7BB-08023D94A010}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C86998C-3697-45EE-A7BB-08023D94A010}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C86998C-3697-45EE-A7BB-08023D94A010}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C86998C-3697-45EE-A7BB-08023D94A010}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
